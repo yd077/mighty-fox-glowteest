@@ -9,8 +9,9 @@ import ProjectsCarousel from "@/components/ProjectsCarousel";
 import Footer from "@/components/Footer";
 import { MadeWithDyad } from "@/components/made-with-dyad";
 import { Button } from "@/components/ui/button";
-import { MessageSquare } from "lucide-react";
+import { MessageSquare, Calculator, ArrowRight } from "lucide-react";
 import { showSuccess } from "@/utils/toast";
+import { Link } from "react-router-dom";
 
 const Index = () => {
   useEffect(() => {
@@ -51,6 +52,92 @@ const Index = () => {
         <Services />
         <WhyUs />
         <ProjectsCarousel />
+        
+        {/* Navigation Vers les Nouvelles Pages */}
+        <section className="py-16 bg-gradient-to-b from-gray-900 to-black">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-white mb-4">
+                Explorez nos <span className="text-green-500">services</span>
+              </h2>
+              <p className="text-gray-400 max-w-2xl mx-auto">
+                Découvrez nos outils et services pour optimiser votre transition énergétique
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              {/* Carte Simuler Aides */}
+              <Link to="/simuler-aides">
+                <div className="group bg-gradient-to-br from-gray-900 to-emerald-900/20 rounded-2xl p-8 border border-white/10 hover:border-green-500/50 transition-all duration-500 hover:scale-[1.02] cursor-pointer h-full">
+                  <div className="flex items-start justify-between mb-6">
+                    <div className="p-4 bg-green-500/10 rounded-xl">
+                      <Calculator className="h-8 w-8 text-green-500 group-hover:scale-110 transition-transform duration-300" />
+                    </div>
+                    <ArrowRight className="h-5 w-5 text-gray-500 group-hover:text-green-500 group-hover:translate-x-2 transition-all duration-300" />
+                  </div>
+                  
+                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-green-400 transition-colors duration-300">
+                    Simuler mes aides
+                  </h3>
+                  
+                  <p className="text-gray-400 mb-6">
+                    Calculez en quelques clics les aides auxquelles vous avez droit : MaPrimeRénov', CEE, aides locales.
+                  </p>
+                  
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {["MaPrimeRénov'", "CEE", "Aides locales"].map((badge, idx) => (
+                      <div 
+                        key={idx}
+                        className="px-3 py-1 bg-white/5 rounded-full text-gray-300 text-xs hover:text-green-500 transition-colors duration-300"
+                      >
+                        {badge}
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <Button className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white">
+                    Lancer la simulation
+                  </Button>
+                </div>
+              </Link>
+              
+              {/* Carte Découvrir Services */}
+              <Link to="/decouvrir-services">
+                <div className="group bg-gradient-to-br from-gray-900 to-blue-900/20 rounded-2xl p-8 border border-white/10 hover:border-green-500/50 transition-all duration-500 hover:scale-[1.02] cursor-pointer h-full">
+                  <div className="flex items-start justify-between mb-6">
+                    <div className="p-4 bg-blue-500/10 rounded-xl">
+                      <MessageSquare className="h-8 w-8 text-blue-500 group-hover:scale-110 transition-transform duration-300" />
+                    </div>
+                    <ArrowRight className="h-5 w-5 text-gray-500 group-hover:text-green-500 group-hover:translate-x-2 transition-all duration-300" />
+                  </div>
+                  
+                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-green-400 transition-colors duration-300">
+                    Découvrir nos services
+                  </h3>
+                  
+                  <p className="text-gray-400 mb-6">
+                    Audit énergétique, rénovation globale, accompagnement administratif : notre offre complète.
+                  </p>
+                  
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {["Audit RGE", "Rénovation", "AMO"].map((badge, idx) => (
+                      <div 
+                        key={idx}
+                        className="px-3 py-1 bg-white/5 rounded-full text-gray-300 text-xs hover:text-blue-500 transition-colors duration-300"
+                      >
+                        {badge}
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <Button className="w-full bg-gradient-to-r from-blue-500 to-cyan-600 hover:from-blue-600 hover:to-cyan-700 text-white">
+                    Voir nos services
+                  </Button>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </section>
         
         {/* CTA Final Section */}
         <section className="py-20 bg-gradient-to-b from-gray-900 to-black">
