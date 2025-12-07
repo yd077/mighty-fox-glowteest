@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Calculator, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useNavigate } from "react-router-dom";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,10 +18,10 @@ const Header = () => {
   }, []);
 
   const menuItems = [
-    { label: "Accueil", href: "#" },
-    { label: "Audit Énergétique", href: "#services" },
-    { label: "Rénovation Globale", href: "#services" },
-    { label: "Nos Réalisations", href: "#projects" },
+    { label: "Accueil", href: "/" },
+    { label: "Simuler mes aides", href: "/simuler-aides", icon: <Calculator className="h-4 w-4" /> },
+    { label: "Nos Services", href: "/decouvrir-nos-services", icon: <Building2 className="h-4 w-4" /> },
+    { label: "Nos Réalisations", href: "/#projects" },
     { label: "Blog", href: "#" },
   ];
 
@@ -36,7 +38,7 @@ const Header = () => {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between">
             {/* Logo */}
-            <div className="flex items-center space-x-2">
+            <div className="flex items-center space-x-2 cursor-pointer" onClick={() => navigate("/")}>
               <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-lg">FEC</span>
               </div>
@@ -54,8 +56,9 @@ const Header = () => {
                 <a
                   key={item.label}
                   href={item.href}
-                  className="text-gray-300 hover:text-white transition-colors font-medium text-sm"
+                  className="text-gray-300 hover:text-white transition-colors font-medium text-sm flex items-center gap-2"
                 >
+                  {item.icon && <span className="text-green-500">{item.icon}</span>}
                   {item.label}
                 </a>
               ))}
@@ -65,8 +68,9 @@ const Header = () => {
             <Button 
               className="hidden md:flex border-2 border-green-500 bg-transparent text-green-500 hover:bg-green-500 hover:text-white transition-all"
               size="lg"
+              onClick={() => navigate("/simuler-aides")}
             >
-              Demander mon Audit
+              Simuler mes aides
             </Button>
 
             {/* Menu Mobile */}
@@ -89,17 +93,22 @@ const Header = () => {
                 <a
                   key={item.label}
                   href={item.href}
-                  className="text-gray-300 hover:text-white text-lg font-medium py-2"
+                  className="text-gray-300 hover:text-white text-lg font-medium py-2 flex items-center gap-3"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
+                  {item.icon && <span className="text-green-500">{item.icon}</span>}
                   {item.label}
                 </a>
               ))}
               <Button 
                 className="w-full border-2 border-green-500 bg-transparent text-green-500 hover:bg-green-500 hover:text-white mt-4"
                 size="lg"
+                onClick={() => {
+                  navigate("/simuler-aides");
+                  setIsMobileMenuOpen(false);
+                }}
               >
-                Demander mon Audit
+                Simuler mes aides
               </Button>
             </nav>
           </div>

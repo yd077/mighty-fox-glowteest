@@ -1,7 +1,10 @@
 import { Button } from "@/components/ui/button";
-import { PlayCircle, ArrowRight, Sparkles } from "lucide-react";
+import { PlayCircle, ArrowRight, Sparkles, Calculator, Building2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const Hero = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 md:pt-20">
       {/* Video Background */}
@@ -54,8 +57,10 @@ const Hero = () => {
             <Button 
               size="lg" 
               className="group bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-green-500/20 active:scale-95"
+              onClick={() => navigate("/simuler-aides")}
             >
               <span className="flex items-center gap-2">
+                <Calculator className="h-5 w-5" />
                 Simuler mes aides
                 <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
               </span>
@@ -64,9 +69,10 @@ const Hero = () => {
               size="lg"
               variant="outline"
               className="group border-2 border-white/20 hover:border-white hover:bg-white/5 text-white px-6 sm:px-8 py-5 sm:py-6 text-base sm:text-lg font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-xl active:scale-95"
+              onClick={() => navigate("/decouvrir-nos-services")}
             >
               <span className="flex items-center gap-2">
-                <PlayCircle className="h-5 w-5 group-hover:text-green-500 transition-colors" />
+                <Building2 className="h-5 w-5 group-hover:text-green-500 transition-colors" />
                 Découvrir nos services
               </span>
             </Button>
