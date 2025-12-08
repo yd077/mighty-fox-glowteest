@@ -7,6 +7,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import SimulerAides from "./pages/SimulerAides";
 import DiscoverServices from "./pages/DiscoverServices";
+import Layout from "./components/Layout";
 
 const queryClient = new QueryClient();
 
@@ -17,9 +18,9 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/simuler-aides" element={<SimulerAides />} />
-          <Route path="/decouvrir-nos-services" element={<DiscoverServices />} />
+          <Route path="/" element={<Layout><Index /></Layout>} />
+          <Route path="/simuler-aides" element={<Layout><SimulerAides /></Layout>} />
+          <Route path="/decouvrir-nos-services" element={<Layout><DiscoverServices /></Layout>} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

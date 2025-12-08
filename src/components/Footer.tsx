@@ -30,10 +30,12 @@ const Footer = () => {
           {/* Column 1: Logo & Slogan */}
           <div>
             <div className="flex items-center space-x-3 mb-4 sm:mb-6">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center group hover:scale-105 transition-transform duration-300">
-                <span className="text-white font-bold text-lg sm:text-xl group-hover:scale-110 transition-transform duration-300">
-                  FEC
-                </span>
+              <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center overflow-hidden">
+                <img 
+                  src="/logo.png" 
+                  alt="France Energy Conseils" 
+                  className="w-full h-full object-contain p-1"
+                />
               </div>
               <div>
                 <div className="text-white font-bold text-lg sm:text-xl">

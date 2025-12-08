@@ -39,8 +39,12 @@ const Header = () => {
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div className="flex items-center space-x-2 cursor-pointer" onClick={() => navigate("/")}>
-              <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-lg">FEC</span>
+              <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center overflow-hidden">
+                <img 
+                  src="/logo.png" 
+                  alt="France Energy Conseils" 
+                  className="w-full h-full object-contain p-1"
+                />
               </div>
               <div className="hidden md:block">
                 <span className="text-white font-bold text-xl">

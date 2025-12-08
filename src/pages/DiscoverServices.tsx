@@ -21,9 +21,9 @@ const DiscoverServices = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#1a1a1a] pt-20">
+    <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="py-12 sm:py-16 md:py-20">
+      <section className="py-12 sm:py-16 md:py-20 pt-20">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="max-w-4xl mx-auto text-center">
             {/* Ligne tricolore */}
