@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Calculator, Building2 } from "lucide-react";
+import { Menu, X, Calculator, Building2, BookOpen, MessageSquare, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useNavigate } from "react-router-dom";
 
@@ -18,11 +18,12 @@ const Header = () => {
   }, []);
 
   const menuItems = [
-    { label: "Accueil", href: "/" },
+    { label: "Accueil", href: "/", icon: <Home className="h-4 w-4" /> },
     { label: "Simuler mes aides", href: "/simuler-aides", icon: <Calculator className="h-4 w-4" /> },
     { label: "Nos Services", href: "/decouvrir-nos-services", icon: <Building2 className="h-4 w-4" /> },
-    { label: "Nos Réalisations", href: "/#projects" },
-    { label: "Blog", href: "#" },
+    { label: "Nos Réalisations", href: "/nos-realisations", icon: <BookOpen className="h-4 w-4" /> },
+    { label: "Blog", href: "/blog", icon: <BookOpen className="h-4 w-4" /> },
+    { label: "Contact", href: "/contact", icon: <MessageSquare className="h-4 w-4" /> },
   ];
 
   return (
@@ -72,9 +73,9 @@ const Header = () => {
             <Button 
               className="hidden md:flex border-2 border-green-500 bg-transparent text-green-500 hover:bg-green-500 hover:text-white transition-all"
               size="lg"
-              onClick={() => navigate("/simuler-aides")}
+              onClick={() => navigate("/contact")}
             >
-              Simuler mes aides
+              Nous contacter
             </Button>
 
             {/* Menu Mobile */}
@@ -108,11 +109,11 @@ const Header = () => {
                 className="w-full border-2 border-green-500 bg-transparent text-green-500 hover:bg-green-500 hover:text-white mt-4"
                 size="lg"
                 onClick={() => {
-                  navigate("/simuler-aides");
+                  navigate("/contact");
                   setIsMobileMenuOpen(false);
                 }}
               >
-                Simuler mes aides
+                Nous contacter
               </Button>
             </nav>
           </div>
