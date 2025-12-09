@@ -29,22 +29,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 md:gap-12 mb-12 sm:mb-16">
           {/* Column 1: Logo & Slogan */}
           <div>
-            <div className="flex items-center space-x-3 mb-4 sm:mb-6">
-              <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center overflow-hidden">
-                <img 
-                  src="/logo.png" 
-                  alt="France Energy Conseils" 
-                  className="w-full h-full object-contain p-1"
-                />
-              </div>
-              <div>
-                <div className="text-white font-bold text-lg sm:text-xl">
-                  France Energy Conseils
-                </div>
-                <div className="text-green-500 text-xs sm:text-sm font-medium">
-                  Expert RGE Qualifié
-                </div>
-              </div>
+            <div className="mb-4 sm:mb-6">
+              <img 
+                src="/logo.jpg" 
+                alt="France Energy Conseils" 
+                className="h-16 w-auto object-contain mb-4"
+              />
             </div>
             <p className="text-gray-400 mb-4 sm:mb-6 text-sm sm:text-base">
               L'expertise française au service de votre transition énergétique depuis 2010.
